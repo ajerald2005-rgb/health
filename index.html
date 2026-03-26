@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+        <title>HealthTracker — Home</title>
+        <link rel="stylesheet" href="css/style.css">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+    <div class="app-grid">
+        <aside class="sidebar">
+            <div>
+                <div class="logo">HealthTracker</div>
+                <nav class="nav">
+                    <a class="nav-link active" href="dashboard.html">Dashboard</a>
+                    <a class="nav-link" href="add.html">Add Data</a>
+                    <a class="nav-link" href="register.html">Register</a>
+                </nav>
+            </div>
+            <div class="sidebar-footer">v1.0</div>
+        </aside>
+
+        <main class="main">
+            <div class="topbar"><div></div><div class="user"><div class="avatar">G</div></div></div>
+            <div class="content">
+                <div class="card" style="max-width:900px;margin:24px auto">
+                    <div class="title">Welcome to HealthTracker</div>
+                    <p class="muted">Monitor your activity, sleep, heart rate and body metrics in one place. Use the dashboard to view trends and add new daily records.</p>
+                    <div style="margin-top:16px">
+                        <button class="button-primary" onclick="window.location.href='dashboard.html'">Open Dashboard</button>
+                        <button style="margin-left:8px" onclick="window.location.href='register.html'">Register</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

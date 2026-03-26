@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+        <title>Dashboard</title>
+        <link rel="stylesheet" href="css/style.css">
+        <!-- Optional local Chart.js (place js/chart.min.js if you prefer a full-featured chart) -->
+        <script src="js/chart.min.js"></script>
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+
+<div class="container">
+    <div class="topbar">
+        <h2>Dashboard</h2>
+        <div>
+            <button onclick="window.location.href='add.html'" class="button-primary">Add Data</button>
+            <button onclick="localStorage.clear(); window.location.href='register.html'" style="margin-left:8px">Logout</button>
+        </div>
+    </div>
+
+    <div class="grid" style="margin-top:12px">
+        <div class="card">
+            <div class="title">Summary</div>
+            <div id="summary">Loading…</div>
+        </div>
+
+        <div class="card">
+            <div class="title">Latest BMI</div>
+            <div style="font-size:28px;margin:8px 0"><span id="latestBmi">—</span> <small id="latestBmiCat" class="muted">(—)</small></div>
+            <div id="latestDetails" class="muted"></div>
+        </div>
+
+        <div class="card" id="supportCard">
+            <div class="title">Support & Tips</div>
+            <div class="muted">Quick tips and reminders to keep your tracking consistent.</div>
+            <ul style="text-align:left;margin-top:8px">
+                <li>Log activity daily—aim for consistent steps.</li>
+                <li>Check sleep duration and aim for 7–9 hours.</li>
+                <li>Hydrate regularly: set a reminder below.</li>
+            </ul>
+
+            <div style="margin-top:10px;text-align:left">
+                <strong>Quick Links</strong>
+                <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+                    <button onclick="window.location.href='add.html'">Add Data</button>
+                    <button onclick="exportCsv()">Export CSV</button>
+                    <button onclick="window.location.href='register.html'">Register</button>
+                </div>
+            </div>
+
+            <div style="margin-top:12px;text-align:left">
+                <strong>Reminders</strong>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                    <input id="reminderText" placeholder="Reminder (e.g., Drink water)" style="flex:1">
+                    <input id="reminderTime" type="time">
+                    <button onclick="addReminder()">Add</button>
+                </div>
+                <ul id="reminderList" style="margin-top:8px"></ul>
+            </div>
+        </div>
+
+        <div class="card" style="grid-column:1 / -1;">
+            <div class="title">BMI Trend</div>
+            <div style="height:160px"><canvas id="bmiChart" ></canvas></div>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
